@@ -25,3 +25,34 @@ footer{border-top:1px solid var(--edge);padding:1.9rem 0;color:var(--muted);font
 @media(max-width:720px){.frame{width:calc(100% - 32px)}.header-inner{flex-direction:column;align-items:start;gap:3px;padding:13px 0 7px;min-height:0}nav{width:100%}nav ul{justify-content:space-between;gap:5px}nav a{font-size:.84rem}.split,.service-grid,.sequence{grid-template-columns:1fr}.split{gap:1.7rem}.sequence{gap:.7rem}.foot{flex-direction:column}.mast .flow{margin-top:.45rem}}
 @media(max-width:350px){nav a{font-size:.74rem}.flow li{grid-template-columns:28px minmax(0,1fr)}}
 
+
+/* The case material is the visual hierarchy, not a decorative diagram. */
+.rf-cover{background:#281d34;color:#f4f1e7;padding:clamp(2.9rem,7vw,7.6rem) 0}
+.rf-hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr);gap:clamp(1.5rem,5vw,6rem);align-items:center}
+.rf-cover h1{font-size:clamp(3rem,7vw,7rem);line-height:.93;letter-spacing:-.062em;max-width:12ch;margin:0 0 1.35rem}
+.rf-cover p{font-size:clamp(1.08rem,2vw,1.36rem);line-height:1.52;max-width:36ch;margin:0 0 1.4rem}
+.rf-cover a:not(.button),.rf-example a{color:#f4f1e7}
+.rf-photo{margin:0;background:#372741;box-shadow:0 0 0 1px #74667c}
+.rf-photo img{display:block;width:100%;height:clamp(20rem,42vw,37rem);object-fit:cover}
+.rf-entry,.rf-example,.rf-end{padding:clamp(3rem,7vw,7rem) 0}
+.rf-entry{background:#f4f1e7}
+.rf-entry h2,.rf-example h2,.rf-end h2{font-size:clamp(2.25rem,4.8vw,4.65rem);line-height:1;letter-spacing:-.055em;max-width:16ch;margin:0 0 1.5rem}
+.rf-services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,3vw,3rem);margin-top:clamp(2rem,5vw,4rem)}
+.rf-services article{border-top:1px solid #9c90a1;padding-top:1rem}
+.rf-services h3{font-size:clamp(1.4rem,2.4vw,2.2rem);margin:0;line-height:1.1;letter-spacing:-.03em}
+.rf-services p,.rf-example p,.rf-end p,.rf-entry .split p{font-size:1.06rem;max-width:55ch;line-height:1.58}
+.rf-example{background:#281d34;color:#f4f1e7}
+.rf-example ol{list-style:none;padding:0;margin:0}
+.rf-example li{display:grid;padding:1rem 0;border-bottom:1px solid #74667c;gap:.2rem}
+.rf-example li strong{color:#d6e753;font-size:1.25rem}
+.rf-end{background:#d6e753}
+.rf-end .button{color:#f4f1e7;background:#281d34}
+.rf-end .button:hover{background:#473854}
+main .mast h1{font-size:clamp(3rem,6vw,6rem)}
+@media(max-width:760px){.rf-hero-grid,.rf-services{grid-template-columns:1fr}.rf-photo img{height:clamp(15rem,70vw,26rem)}.rf-cover .actions{gap:.8rem 1.1rem}.rf-cover .actions a{min-height:44px;display:inline-flex;align-items:center}header nav ul{flex-wrap:wrap}}
+
+/* Keep navigation available without obscuring anchor and focus destinations. */
+html{scroll-padding-top:6.5rem}
+body>header{position:sticky;top:0;z-index:20}
+.skip{z-index:30}
+@media(max-width:760px){html{scroll-padding-top:10rem}}
