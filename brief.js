@@ -15,3 +15,23 @@ if(form){
  });
 }
 
+
+// The decision line draws the reader from a question to the next step.
+(() => {
+  const root = document.querySelector('main');
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!root || preference.matches) return;
+  root.classList.add('rf-live');
+  root.querySelectorAll('.rf-services, .sequence, .rf-example ol, .flow ol')
+    .forEach(list => [...list.children].forEach((item, i) => item.style.setProperty('--beat', Math.min(i, 4))));
+  const chapters = root.querySelectorAll('.rf-entry, .rf-example, .tone, .rf-end, .sequence, .flow');
+  if (!('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(({target, isIntersecting}) => {
+      if (!isIntersecting) return;
+      target.classList.add('rf-arrived');
+      observer.unobserve(target);
+    });
+  }, {threshold:.12});
+  chapters.forEach(chapter => observer.observe(chapter));
+})();

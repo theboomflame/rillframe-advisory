@@ -56,3 +56,31 @@ html{scroll-padding-top:6.5rem}
 body>header{position:sticky;top:0;z-index:20}
 .skip{z-index:30}
 @media(max-width:760px){html{scroll-padding-top:10rem}}
+
+/* Rillframe: the motion follows the handoff, then comes to rest. */
+.rf-live h1{animation:rf-focus 520ms cubic-bezier(.2,.72,.22,1) both}
+.rf-live .rf-photo{transform-origin:left center;animation:rf-panel 850ms cubic-bezier(.68,.03,.15,1) both}
+.rf-live .rf-photo img{animation:rf-photo 1350ms cubic-bezier(.16,.72,.21,1) both}
+.rf-cover,.inside{position:relative}
+.rf-cover::after,.inside::after,.rf-example::after{content:"";position:absolute;height:3px;left:0;right:0;bottom:0;background:#d6e753;transform-origin:left}
+.inside::after{height:1px;background:linear-gradient(90deg,#6c7842,transparent 75%)}
+.rf-live .rf-cover::after,.rf-live .inside::after{animation:rf-rule 850ms 140ms both}
+.rf-example{position:relative}
+.rf-example::after{width:min(38%,27rem);height:2px;right:auto}
+.rf-live .rf-example.rf-arrived::after{animation:rf-rule 720ms both}
+.rf-live .rf-arrived .rf-services article,.rf-live .rf-arrived.sequence>li,
+.rf-live .rf-arrived .flow li,.rf-live .rf-arrived.flow li,.rf-live .rf-arrived.rf-example li{
+ animation:rf-decision 570ms cubic-bezier(.15,.7,.22,1) both;animation-delay:calc(var(--beat,0)*85ms)
+}
+.rf-route{display:inline-flex;gap:.65rem;align-items:center;margin-top:1.35rem;color:#281d34;min-height:44px;text-underline-offset:.25em}
+.rf-services article{position:relative}.rf-services article::before{content:"";position:absolute;top:0;left:0;width:1.9rem;height:3px;background:#738042}
+.rf-live .rf-arrived .rf-services article::before{animation:rf-rule 580ms ease-out both}
+.rf-live .button{transition:box-shadow .23s,background-color .23s}
+.rf-live .button:hover{box-shadow:3px 4px 0 #8e9d43}
+#result:not(:empty){border-inline-start:3px solid #788948;padding-inline-start:.68rem}
+@keyframes rf-focus{from{transform:translateX(-18px);opacity:.5}to{transform:none;opacity:1}}
+@keyframes rf-panel{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes rf-photo{from{transform:scale(1.07) translateX(1.2%)}to{transform:none}}
+@keyframes rf-rule{from{transform:scaleX(.02)}to{transform:scaleX(1)}}
+@keyframes rf-decision{from{transform:translateX(-14px);opacity:.55}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.rf-live *, .rf-live *::before,.rf-live *::after{animation:none!important;transition:none!important}}
